@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Offer Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #ffe5ec; /* Cute peach/pink theme */
+            color: #ff4d6d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Common Screen Container */
+        .screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        img {
+            max-width: 80%;
+            max-height: 250px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* --- STEP 1: TIMER SCREEN --- */
+        #step1 img {
+            max-height: 300px;
+        }
+
+        /* --- STEP 2: PROPOSAL SCREEN --- */
+        #step2 {
+            position: relative;
+        }
+
+        .proposal-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            max-width: 380px;
+            width: 100%;
+            z-index: 20;
+        }
+
+        /* Decorative Background GIFs for Step 2 */
+        .bg-gif {
+            position: absolute;
+            max-width: 90px;
+            max-height: 90px;
+            object-fit: contain;
+            box-shadow: none;
+            border-radius: 0;
+            z-index: 1;
+            opacity: 0.85;
+        }
+
+        /* Position the 5 background GIFs dynamically */
+        .bg1 { top: 5%; left: 5%; }
+        .bg2 { top: 5%; right: 5%; }
+        .bg3 { bottom: 8%; left: 5%; }
+        .bg4 { bottom: 8%; right: 5%; }
+        .bg5 { top: 45%; left: 50%; transform: translate(-50%, -50%); opacity: 0.2; max-width: 150px; max-height: 150px; z-index: 0; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 25px;
+            height: 55px;
+            position: relative;
+            width: 100%;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background-color: #4cc9f0;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #ff4d6d;
+            color: white;
+            position: absolute;
+            transition: left 0.1s ease, top 0.1s ease;
+            touch-action: none; /* Prevents screen scrolling/zooming on mobile tap attempts */
+        }
+
+        /* --- STEP 3: CELEBRATION SCREEN --- */
+        #step3 h1 {
+            font-size: 3rem;
+            color: #ff124f;
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        #step3 img {
+            max-height: 300px;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        /* Hidden Class */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= STEP 1: INITIAL LOADING SCREEN ================= -->
+    <div class="screen" id="step1">
+        <h1>TRY CLICKING ON NO</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2Q3M2QxcThpY3NmeTRqMmZtMGVqZW93MHl0bW5rZDdmZjR1NnFtNCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YXUlIeqTw1IsaHRBxE/giphy.gif" alt="Try Clicking No">
+    </div>
+
+    <!-- ================= STEP 2: PROPOSAL SCREEN ================= -->
+    <div class="screen hidden" id="step2">
+        <!-- 5 Scattered Background GIFs -->
+        <img class="bg-gif bg1" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExeXcwZ3VhdnA3eTNuZWhrZDA4cW81NG5pdG5wNW15cm8zbzN4YjBnMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OvpDkvslMuDdw59me5/giphy.gif" alt="Peach Goma 1">
+        <img class="bg-gif bg2" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcjN5ZXN5NmIyZ3B6ZWprbGJlNGNtZTRzeDN0b3M0MG02bDNmMm9jdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QO6gybBh0d4LLTNn1d/giphy.gif" alt="Peach Goma 2">
+        <img class="bg-gif bg3" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcjN5ZXN5NmIyZ3B6ZWprbGJlNGNtZTRzeDN0b3M0MG02bDNmMm9jdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ctrAYhBvmuXcmwjGsy/giphy.gif" alt="Peach Goma 3">
+        <img class="bg-gif bg4" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcjN5ZXN5NmIyZ3B6ZWprbGJlNGNtZTRzeDN0b3M0MG02bDNmMm9jdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/y7hFGjpKGo7qe1Tksx/giphy.gif" alt="Peach Goma 4">
+        <img class="bg-gif bg5" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dHE0ZDdsOHl4MTNxejVhaXM1OW05cmpwdHgyb2VpMmFpdnM4YXNhMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/oiwKNY1fVAi7rQUXSv/giphy.gif" alt="Peach Goma 5">
+
+        <!-- Central Prompt Box -->
+        <div class="proposal-card">
+            <h1>DUMBO WILL YOU MARRY ME?</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="goToStep3()">YES</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" ontouchstart="moveButton(event)">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= STEP 3: CELEBRATION SCREEN ================= -->
+    <div class="screen hidden" id="step3">
+        <h1>SHE SAID YES 🎉</h1>
+        <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2hibDR5YmF5dTJwcHZpNzRxc3p1eTc3cjc5c253MnFwZ3YwdHI1OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7gGwDB8iMLPuE/giphy.gif" alt="Celebration GIF">
+    </div>
+
+    <!-- ================= JAVASCRIPT CONTROL LOGIC ================= -->
+    <script>
+        // Step 1 to Step 2 Transition Timer (3000ms = 3 Seconds)
+        setTimeout(() => {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        }, 3000);
+
+        // Function to move the "NO" button away randomly
+        function moveButton(event) {
+            if (event) {
+                event.preventDefault(); // Prevents accidental tap executions on mobile devices
+            }
+            const noBtn = document.getElementById('noBtn');
+            
+            // Set margins so it doesn't clip completely off the screen edge
+            const buffer = 60; 
+            const maxWidth = window.innerWidth - noBtn.offsetWidth - buffer;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight - buffer;
+
+            // Compute random location coordinates
+            const randomX = Math.max(buffer / 2, Math.floor(Math.random() * maxWidth));
+            const randomY = Math.max(buffer / 2, Math.floor(Math.random() * maxHeight));
+
+            // Shift element layout rules dynamically to absolute page overlay
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Proceed to Step 3
+        function goToStep3() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
