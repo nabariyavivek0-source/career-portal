@@ -12,8 +12,9 @@
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-            background-color: #ffe5ec; /* Cute peach/pink theme */
+            /* Simple, clean font stack that looks great on all iOS and Android screens */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffe5ec; 
             color: #ff4d6d;
             display: flex;
             align-items: center;
@@ -24,7 +25,6 @@
             position: relative;
         }
 
-        /* Common Screen Container */
         .screen {
             display: flex;
             flex-direction: column;
@@ -38,8 +38,9 @@
 
         h1 {
             font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.3;
             margin-bottom: 20px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
         }
 
         img {
@@ -49,44 +50,39 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
-        /* --- STEP 1: TIMER SCREEN --- */
+        /* --- STEP 1 --- */
         #step1 img {
             max-height: 300px;
         }
 
-        /* --- STEP 2: PROPOSAL SCREEN --- */
+        /* --- STEP 2 --- */
         #step2 {
             position: relative;
         }
 
         .proposal-card {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
             border-radius: 20px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             max-width: 380px;
             width: 100%;
             z-index: 20;
         }
 
-        /* Decorative Background GIFs for Step 2 */
         .bg-gif {
             position: absolute;
             max-width: 90px;
             max-height: 90px;
             object-fit: contain;
-            box-shadow: none;
-            border-radius: 0;
             z-index: 1;
-            opacity: 0.85;
         }
 
-        /* Position the 5 background GIFs dynamically */
         .bg1 { top: 5%; left: 5%; }
         .bg2 { top: 5%; right: 5%; }
         .bg3 { bottom: 8%; left: 5%; }
         .bg4 { bottom: 8%; right: 5%; }
-        .bg5 { top: 45%; left: 50%; transform: translate(-50%, -50%); opacity: 0.2; max-width: 150px; max-height: 150px; z-index: 0; }
+        .bg5 { top: 45%; left: 50%; transform: translate(-50%, -50%); opacity: 0.15; max-width: 150px; max-height: 150px; z-index: 0; }
 
         .btn-container {
             display: flex;
@@ -100,7 +96,7 @@
 
         button {
             padding: 12px 35px;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             border: none;
             border-radius: 30px;
             cursor: pointer;
@@ -118,26 +114,54 @@
             color: white;
             position: absolute;
             transition: left 0.1s ease, top 0.1s ease;
-            touch-action: none; /* Prevents screen scrolling/zooming on mobile tap attempts */
+            touch-action: none;
         }
 
-        /* --- STEP 3: CELEBRATION SCREEN --- */
+        /* --- STEP 3 & CONFETTI --- */
         #step3 h1 {
-            font-size: 3rem;
+            font-size: 2.8rem;
             color: #ff124f;
-            animation: bounce 0.5s infinite alternate;
+            z-index: 20;
         }
 
         #step3 img {
             max-height: 300px;
+            z-index: 20;
         }
 
-        @keyframes bounce {
-            from { transform: translateY(0); }
-            to { transform: translateY(-10px); }
+        /* Pure CSS Party Popper Dust / Confetti Generator */
+        .confetti-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 15;
+            pointer-events: none;
         }
 
-        /* Hidden Class */
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 24px;
+            background-color: #ffd166;
+            top: -20px;
+            opacity: 0;
+            animation: fall 4s infinite linear;
+        }
+
+        /* Give different color and speed variations to the dust particles */
+        .confetti-piece:nth-child(2n) { background-color: #06d6a0; width: 8px; height: 16px; animation-duration: 3.5s; }
+        .confetti-piece:nth-child(3n) { background-color: #118ab2; width: 14px; height: 20px; animation-duration: 4.5s; animation-delay: 1s; }
+        .confetti-piece:nth-child(4n) { background-color: #ff4d6d; width: 10px; height: 18px; animation-duration: 3.8s; animation-delay: 0.5s; }
+        .confetti-piece:nth-child(5n) { background-color: #ff9f1c; width: 12px; height: 12px; animation-duration: 5s; animation-delay: 1.5s; }
+
+        @keyframes fall {
+            0% { top: -20px; transform: translateX(0) rotate(0deg); opacity: 1; }
+            100% { top: 100vh; transform: translateX(100px) rotate(720deg); opacity: 0.3; }
+        }
+
         .hidden {
             display: none !important;
         }
@@ -145,22 +169,20 @@
 </head>
 <body>
 
-    <!-- ================= STEP 1: INITIAL LOADING SCREEN ================= -->
+    <!-- ================= STEP 1 ================= -->
     <div class="screen" id="step1">
         <h1>TRY CLICKING ON NO</h1>
         <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2Q3M2QxcThpY3NmeTRqMmZtMGVqZW93MHl0bW5rZDdmZjR1NnFtNCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YXUlIeqTw1IsaHRBxE/giphy.gif" alt="Try Clicking No">
     </div>
 
-    <!-- ================= STEP 2: PROPOSAL SCREEN ================= -->
+    <!-- ================= STEP 2 ================= -->
     <div class="screen hidden" id="step2">
-        <!-- 5 Scattered Background GIFs -->
         <img class="bg-gif bg1" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExeXcwZ3VhdnA3eTNuZWhrZDA4cW81NG5pdG5wNW15cm8zbzN4YjBnMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OvpDkvslMuDdw59me5/giphy.gif" alt="Peach Goma 1">
         <img class="bg-gif bg2" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcjN5ZXN5NmIyZ3B6ZWprbGJlNGNtZTRzeDN0b3M0MG02bDNmMm9jdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QO6gybBh0d4LLTNn1d/giphy.gif" alt="Peach Goma 2">
         <img class="bg-gif bg3" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcjN5ZXN5NmIyZ3B6ZWprbGJlNGNtZTRzeDN0b3M0MG02bDNmMm9jdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ctrAYhBvmuXcmwjGsy/giphy.gif" alt="Peach Goma 3">
         <img class="bg-gif bg4" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcjN5ZXN5NmIyZ3B6ZWprbGJlNGNtZTRzeDN0b3M0MG02bDNmMm9jdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/y7hFGjpKGo7qe1Tksx/giphy.gif" alt="Peach Goma 4">
         <img class="bg-gif bg5" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dHE0ZDdsOHl4MTNxejVhaXM1OW05cmpwdHgyb2VpMmFpdnM4YXNhMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/oiwKNY1fVAi7rQUXSv/giphy.gif" alt="Peach Goma 5">
 
-        <!-- Central Prompt Box -->
         <div class="proposal-card">
             <h1>DUMBO WILL YOU MARRY ME?</h1>
             <div class="btn-container">
@@ -170,43 +192,46 @@
         </div>
     </div>
 
-    <!-- ================= STEP 3: CELEBRATION SCREEN ================= -->
+    <!-- ================= STEP 3 ================= -->
     <div class="screen hidden" id="step3">
+        <!-- Colorful dynamic party popper elements -->
+        <div class="confetti-wrapper">
+            <div class="confetti-piece" style="left: 10%;"></div>
+            <div class="confetti-piece" style="left: 20%;"></div>
+            <div class="confetti-piece" style="left: 30%;"></div>
+            <div class="confetti-piece" style="left: 45%;"></div>
+            <div class="confetti-piece" style="left: 55%;"></div>
+            <div class="confetti-piece" style="left: 70%;"></div>
+            <div class="confetti-piece" style="left: 80%;"></div>
+            <div class="confetti-piece" style="left: 90%;"></div>
+        </div>
+
         <h1>SHE SAID YES 🎉</h1>
         <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2hibDR5YmF5dTJwcHZpNzRxc3p1eTc3cjc5c253MnFwZ3YwdHI1OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7gGwDB8iMLPuE/giphy.gif" alt="Celebration GIF">
     </div>
 
-    <!-- ================= JAVASCRIPT CONTROL LOGIC ================= -->
     <script>
-        // Step 1 to Step 2 Transition Timer (3000ms = 3 Seconds)
+        // Transition from Step 1 to Step 2 after 3 seconds
         setTimeout(() => {
             document.getElementById('step1').classList.add('hidden');
             document.getElementById('step2').classList.remove('hidden');
         }, 3000);
 
-        // Function to move the "NO" button away randomly
         function moveButton(event) {
-            if (event) {
-                event.preventDefault(); // Prevents accidental tap executions on mobile devices
-            }
+            if (event) event.preventDefault(); 
             const noBtn = document.getElementById('noBtn');
-            
-            // Set margins so it doesn't clip completely off the screen edge
-            const buffer = 60; 
+            const buffer = 80; 
             const maxWidth = window.innerWidth - noBtn.offsetWidth - buffer;
             const maxHeight = window.innerHeight - noBtn.offsetHeight - buffer;
 
-            // Compute random location coordinates
             const randomX = Math.max(buffer / 2, Math.floor(Math.random() * maxWidth));
             const randomY = Math.max(buffer / 2, Math.floor(Math.random() * maxHeight));
 
-            // Shift element layout rules dynamically to absolute page overlay
             noBtn.style.position = 'fixed';
             noBtn.style.left = randomX + 'px';
             noBtn.style.top = randomY + 'px';
         }
 
-        // Proceed to Step 3
         function goToStep3() {
             document.getElementById('step2').classList.add('hidden');
             document.getElementById('step3').classList.remove('hidden');
